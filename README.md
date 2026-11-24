@@ -1,44 +1,55 @@
 # 小霍宝 HodgPal · 霍奇金淋巴瘤工作台
 
-面向霍奇金淋巴瘤（Hodgkin Lymphoma · 小霍宝 HodgPal · NCCN #12）患者与照护者的本机优先工作台：cHL/NLPHL 病理与 Ann Arbor/Lugano 分期原话、iPET2 Deauville 5 分法响应评估、ESR/LDH/SUVmax/Deauville/ANC/HB/DLCO%/B症状 4 组 8 项指标与一图秀、ABVD/A+AVD/PD-1/ISRT/ASCT 治疗历程与私密三出口隔离
+> **定位声明**：面向霍奇金淋巴瘤（Hodgkin Lymphoma · 小霍宝 HodgPal · NCCN #12 · ICD-10: C81）患者与照护者的本机优先病程整理与就诊准备工具。**仅做客观数据整理与复诊准备，绝不作诊断、不推算 Ann Arbor/Lugano 分期、不推荐处方用药；所有结论与解读归主诊医生。**（当前文档与合成示例均为 `0 患者访谈 · 0 临床审核`。）
 
-这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+---
 
-## 开发顺序
+## 疾病概要
 
-先共创SPEC和候选数据关系，再交付HTML交互工作台；由用户确认对应版本/模块后，复核SCHEMA/API并实现生产功能。确认记录见docs/PROTOTYPE-REVIEW.md；模型不依赖前端Tab/流程。模板骨架不是业务已确认。
+### 1. 定义
+霍奇金淋巴瘤（Hodgkin Lymphoma, HL）是起源于生发中心 B 细胞的淋巴系统肿瘤，病理上以存在特征性 Reed-Sternberg（R-S）细胞或 LP 细胞为标志，分为经典型霍奇金淋巴瘤（cHL，含结节硬化型、混合细胞型、富于淋巴细胞型、淋巴细胞消减型）与结节性淋巴细胞为主型（NLPHL）；本工作台仅客观照录病历中的 Ann Arbor/Lugano 分期与 B 症状原话，绝不推算分期。
 
-## 当前能力
+### 2. 医学资料规范和指南情况
+对齐 NCCN #12 霍奇金淋巴瘤指南、Lugano 修订分期与 Deauville 5 分法客观评分口径（1–5 分）及 NCI CTCAE v5.0 客观分级对照（中性粒细胞减少、贫血、肺弥散功能减低等），所有数值解读与方案决策均归主诊医生。
 
-- 一个 DSH 工作台注册、认证的健康接口、版本展示与标准/大字切换。
-- 已明确选择布局：business-first。business-first 使用 customFrame；模板不创建会话或复制聊天。需要 AI 协助时按官方合同接入原生 conversation 和会话管理。
-- 无业务数据库、无演示患者、无真实密钥；所有业务页按确认 spec 逐项实现。
+### 3. 目前治疗全景概要
+覆盖初诊一线化疗（ABVD、A+AVD、升级 BEACOPP）、受累野放疗（ISRT 20–30 Gy）、复发挽救免疫/化疗（PD-1 单抗联合 ICE/DHAP 等）及自体造血干细胞移植（ASCT）；已通过 ClinicalTrials.gov API v2 实采去重 **1873 条**霍奇金淋巴瘤相关登记研究（`research/hodgkin/`，快照日期 `2026-11-24`，其中标题/适应症直接含 Hodgkin 关键词 980 条、RECRUITING 招募中 289 条、含中国/港澳台中心 395 条），粗筛严格排除健康人群与预防性疫苗试验（判「硬性条件不满足」`pct: 0`）。
 
-## 开发与本地验收
+### 4. 发展趋势
+面向 4 组 8 项核心指标（`ESR`、`LDH`、`SUV_MAX`、`DEAU_SCORE`、`ANC`、`HB`、`DLCO_PCT`、`HL_B_SYMPTOM_FATIGUE`［离散节点］）与博来霉素肺毒性（DLCO%）、远期甲状腺（TSH/FT4）及生育力保护的长期随访管理，结合私密记录三出口隔离（看板摘要 / 复诊导出 / AI 对话草稿）保护患者隐私。
 
-需要 Node.js 22+、Git、包管理器和可用 DSH Desktop；采用 SQLite 时另核验 node:sqlite 版本条件。宿主 peers 的范围仅是模板基线，请与目标 Desktop 实际依赖核对。
+---
+
+## 界面实渲截图墙（v0.1.0 · 1280×860 @2x）
+
+| 1. 档案 A 看板（初诊 ABVD 建档） | 2. 4 组 8 项 194px 定高 3D 翻转指标卡 |
+| :---: | :---: |
+| ![档案 A 看板](docs/shots/v0.1/01-dashboard-overview.png) | ![3D 翻转指标卡](docs/shots/v0.1/02-metrics-cards-flip.png) |
+| 3. 多指标一图秀（曲线 + 泳道 + 离散节点） | 4. 治疗历程与新增治疗事件弹窗 |
+| ![病情一图秀](docs/shots/v0.1/03-timeline-chart.png) | ![新增治疗事件](docs/shots/v0.1/04-treatment-dialog.png) |
+| 5. PET-CT Deauville 5 分法客观记录 | 6. 专护：博来霉素肺毒性 DLCO% 与心肺随访 |
+| ![Deauville 评估](docs/shots/v0.1/05-pet-deauville.png) | ![心肺随访](docs/shots/v0.1/06-care-pulmonary.png) |
+| 7. 临床试验三要素与 35 号 `.tc-score` 方块 | 8. 资料库与化验报告原文 |
+| ![临床试验对账](docs/shots/v0.1/07-trials-match.png) | ![资料报告](docs/shots/v0.1/08-records-docs.png) |
+| 9. 私密记录区（三出口代码级隔离） | 10. `? 疾病概要` 整页浮窗（36 号） |
+| ![私密隔离区](docs/shots/v0.1/09-visits-private.png) | ![疾病概要浮窗](docs/shots/v0.1/10-disease-primer.png) |
+
+---
+
+## 开发顺序与架构
+
+- **数据层（`schema/` & `lib/db.mjs`）**：25 张规范化 SQLite 表，0 判读列；`lib/privacy.mjs` 的 `filterPublicRecords()` 负责看板摘要 / 复诊导出 / AI 对话草稿三出口私密隔离；支持 A/B 演示档案（`is_demo=1`）与「＋ 新建档案」（`is_demo=0`）并存。
+- **前端工作台（`prototypes/v0.1/` → `public/`）**：9 大一级菜单 × 26 条叶子路由、250px 侧边栏、194px 3D 翻转指标卡、全期独立归一化一图秀、治疗事件 `<dialog id="dialog">` 表单真实 POST 落库。
+- **DSH 宿主插件（`dsh/` & `src/client.js` → `lib/client.js`）**：`customFrame: true`（业务区 65% / 原生 AI 面板 35%），直接挂载宿主 `conversation` 元素（不使用 `h(conversation)`），`agent-draft` 草稿只填不自动发送。
+
+## 本地验证与打包
 
 ```bash
-npm install
+npm test
 npm run check
-npm run pack:check
+npm run audit
+node scripts/probe-hodgkin-m2.mjs
 npm pack
 ```
 
-`npm run check` 只保证"能装"（语法 + 装包合同），第一天就该是绿的。`npm run audit` 管"还是不是家族里的一员"：版本三处一致、`lib/layout.js` 面板参数单一来源、检查链完整、文档与密钥卫生，**只看代码与文件，不看文档自述**。新项目刚生成时 audit 必然有 fail，那是待办清单；交付/发布前必须清零，存在 fail 不得发布（`npm run release:check` 一次跑完两者）。
-
-跑的时间点：**每次改完**跑 `check`；**G2 原型确认后、写业务代码前**先跑一次 `audit`（这时缺的多是 `lib/layout.js`、`VERSION` 这类结构，越早补越便宜）；**交付/装机前**必须跑 `release:check`；**发布或投稿前**把 `npm run audit --json` 的 `xx/xx 通过 · N 失败 · M 待人工` 抄进 `docs/RELEASE.md` 的「家族一致性」一行。`✗` 是结构缺口（补齐，或在 `docs/DEV-REQUIREMENTS-<日期>.md` 写明偏离理由并由用户确认），`!` 是需人工判断的项（逐条给「已人工确认 / 确实没有」）。
-
-`npm install` 可能按 npm 策略解析 peer；勿为消警告重复打包宿主 runtime。客户端本身是单文件；引入 TS/组件库后需添加构建步骤并保留单文件导出。
-
-本地安装入口以当前 Desktop/CLI 帮助为准。安装后按 [docs/06-VALIDATION-AND-RELEASE.md](docs/06-VALIDATION-AND-RELEASE.md) 与官方自测完成真实 UI 验收，并填写 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)。静态检查不代表已加载。
-
-Logo 来源与使用限制见 assets/README.md。许可证、作者、仓库/发布策略由本项目维护者确认后填写；模板默认为 private/UNLICENSED。
-
-感谢小x宝社区、DataElement 社区，以及 sam / hhx / 繁华的 ❤️ 贡献。
-
-初始化来源记录见 `.dsh-wb-starter.json`。更新社区脚手架不会覆盖本项目；需要升级时先用相同确认配置在临时目录生成，再审阅差异。CLI 用法见 [docs/CLI-GIT.md](docs/CLI-GIT.md)。
-
-## HTML先行与数据演进
-
-业务开发前先交付HTML交互工作台原型、实际预览并由用户确认版本/hash和范围。数据设计先区分领域事实、流程状态和页面读模型，走查前端/流程变化、兼容与迁移；原型对象不直接作为表。见[规范](docs/14-HTML-AND-DATA-CONTRACT.md)。
+感谢小x宝社区与 DataElement 社区。
