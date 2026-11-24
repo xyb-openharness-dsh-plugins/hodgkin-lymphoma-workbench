@@ -1,0 +1,5 @@
+- insert:
+    - id: hodgkin-main
+      name: "@xyb-community/hodgkin-lymphoma-workbench"
+      config:
+        root: !!js dshHomePath('hodgkin')

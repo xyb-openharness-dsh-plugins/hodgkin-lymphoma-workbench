@@ -1,0 +1,19 @@
+{
+  "packageName": "@xyb-community/hodgkin-lymphoma-workbench",
+  "title": "小霍宝 HodgPal · 霍奇金淋巴瘤工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/hodgkin-lymphoma-workbench",
+  "description": "面向霍奇金淋巴瘤（Hodgkin Lymphoma · 小霍宝 HodgPal · NCCN #12）患者与照护者的本机优先工作台：cHL/NLPHL 病理与 Ann Arbor/Lugano 分期原话、iPET2 Deauville 5 分法响应评估、ESR/LDH/SUVmax/Deauville/ANC/HB/DLCO%/B症状 4 组 8 项指标与一图秀、ABVD/A+AVD/PD-1/ISRT/ASCT 治疗历程与私密三出口隔离",
+  "slug": "hodgkin-lymphoma-workbench",
+  "layoutMode": "business-first",
+  "businessWidth": 0.65,
+  "targetUsers": "霍奇金淋巴瘤患者本人与授权家属照护者；覆盖经典型 cHL 与 NLPHL、初诊/中期 PET2 调整/复发挽救与远期甲状腺心肺生育力随访全程",
+  "scenario": "患者整理 ESR/LDH/血象/DLCO%、PET-CT Deauville 评分与 SUVmax、ABVD/A+AVD/PD-1/ISRT/ASCT 治疗节点、B 症状与博来霉素肺毒性随访，检索临床试验并准备复诊问题",
+  "coreFlow": [
+    "选择本地资料目录并登记血象/ESR/LDH/DLCO%、PET-CT 与病理报告",
+    "核对指标与医生确认分期（Lugano/Deauville），形成多指标归一化一图秀",
+    "录入并回顾 ABVD/A+AVD/PD-1/ISRT/ASCT 治疗事件",
+    "检索霍奇金淋巴瘤临床试验（三要素+评分方块，排除健康人群/预防性疫苗）",
+    "准备复诊问题清单并严格隔离私密感受记录"
+  ],
+  "completion": "完整 9 大一级菜单与 26 条叶子路由、4 组 8 项 194px 3D 翻转指标卡、病情一图秀、创建治疗按钮与 SQLite 持久化、临床三要素与评分方块，通过全部门禁、浏览器探针与 DSH Desktop 装机验证"
+}
