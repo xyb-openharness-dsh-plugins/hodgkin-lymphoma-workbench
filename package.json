@@ -1,6 +1,6 @@
 {
   "name": "@xyb-community/hodgkin-lymphoma-workbench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "面向霍奇金淋巴瘤（Hodgkin Lymphoma · 小霍宝 HodgPal · NCCN #12）患者与照护者的本机优先工作台：cHL/NLPHL 病理与 Ann Arbor/Lugano 分期原话、iPET2 Deauville 5 分法响应评估、ESR/LDH/SUVmax/Deauville/ANC/HB/DLCO%/B症状 4 组 8 项指标与一图秀、ABVD/A+AVD/PD-1/ISRT/ASCT 治疗历程与私密三出口隔离",
   "private": true,
   "type": "module",
